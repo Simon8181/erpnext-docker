@@ -1,0 +1,57 @@
+version: '3'
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: on-failure
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: erpnext
+      MYSQL_USER: erpnext
+      MYSQL_PASSWORD: erpnextpass
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+
+  redis:
+    image: redis:alpine
+    restart: on-failure
+
+  backend:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-version-15}
+    restart: on-failure
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - erpnext-bench:/home/frappe/frappe-bench/sites
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_ROOT_PASSWORD=rootpass
+      - REDIS_CACHE=redis://redis:6379
+      - REDIS_QUEUE=redis://redis:6379
+
+  frontend:
+    image: frappe/erpnext:${ERPNEXT_VERSION:-version-15}
+    restart: on-failure
+    depends_on:
+      - backend
+    command: nginx-entrypoint.sh
+    ports:
+      - "8090:8080"
+    volumes:
+      - erpnext-bench:/home/frappe/frappe-bench/sites
+    environment:
+      - BACKEND=backend:8000
+      - FRAPPE_SITE_NAME_HEADER=
+
+volumes:
+  db-data:
+  erpnext-bench:
