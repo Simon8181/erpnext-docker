@@ -1,98 +1,74 @@
-# LTL 报价系统需求文档 / LTL Quote System Requirements
+# LTL 物流报价系统需求文档
+# LTL Logistics Quote System Requirements
 
-## 项目概述 / Project Overview
-
-- 项目名称: ERPNext LTL报价模块 / LTL Quote Module
-- 版本: v1.0
-- 日期: 2026-04-03
-
----
-
-## 1. 功能需求 / Functional Requirements
-
-### 1.1 报价管理 / Quote Management
-
-| 需求ID | 描述 | 优先级 |
-|--------|------|--------|
-| FR-001 | 从Google Sheets导入LTL报价数据 | High |
-| FR-002 | 查看报价列表，显示关键信息 | High |
-| FR-003 | 搜索和筛选报价 | Medium |
-| FR-004 | 创建新报价 | Medium |
-| FR-005 | 编辑报价信息 | Medium |
-| FR-006 | 报价状态管理（草稿/已提交/已接受/已拒绝） | Low |
-
-### 1.2 数据字段 / Data Fields
-
-| 字段名 | 类型 | 描述 | 必填 |
-|--------|------|------|------|
-| EW Quote ID | Data | 报价单号 | Yes |
-| Ship From | Data | 发货地ZIP | Yes |
-| Ship To | Small Text | 收货地址 | Yes |
-| Dimensions | Data | 尺寸（长x宽x高 inch） | No |
-| Weight (LBS) | Float | 重量（磅） | No |
-| DAT Price | Currency | DAT价格 | No |
-| Load # | Data | 运单号 | No |
-| Marker Box | Data | 标记箱号 | No |
-| Consignee Info | Small Text | 收货人信息 | No |
-| Delivery Type | Select | 配送类型 | No |
-| Pallet Count | Int | 托盘数 | No |
-| Class | Data | 等级 | No |
-| Trucking Price | Currency | 卡车运输价格 | No |
-| CTC Price | Currency | CTC报价 | No |
-| Worker | Data | 经办人 | No |
-| RapidDeals Price | Currency | RapidDeals价格 | No |
+**版本**: 1.0  
+**日期**: 2026-04-03  
+**状态**: 待开发
 
 ---
 
-## 2. 列表页面需求 / List View Requirements
+## 1. 概述
 
-### 2.1 显示列 / Columns to Display
+### 1.1 项目背景
+- 用于管理 LTL (Less Than Truckload) 物流报价
+- 从 Google Sheets 导入现有报价数据
+- 提供报价列表查看和搜索功能
 
-- **EW Quote ID** - 悬停提示: "Quote ID from spreadsheet"
-- **Ship From** - 悬停提示: "Origin ZIP code"
-- **Ship To** - 悬停提示: "Destination address"
-- **Dimensions** - 悬停提示: "Length x Width x Height in inches"
-- **Weight (LBS)** - 悬停提示: "Total weight in pounds"
-- **DAT Price** - 悬停提示: "Door to Door price"
-
-### 2.2 列表功能 / List Features
-
-- 支持按EW Quote ID搜索
-- 支持按Ship From ZIP筛选
-- 支持按日期范围筛选
-- 显示总记录数
+### 1.2 访问信息
+- URL: http://187.124.88.82:8090
+- 用户: Administrator
+- 密码: admin123
 
 ---
 
-## 3. 技术需求 / Technical Requirements
+## 2. 功能需求
 
-### 3.1 系统环境 / System Environment
+### 2.1 报价列表
+- [ ] 显示关键信息：EW ID, Ship From, Ship To, Dimensions, Weight, DAT Price
+- [ ] 支持搜索和筛选
+- [ ] 分页显示
+
+### 2.2 数据字段
+| 字段 | 类型 | 描述 |
+|------|------|------|
+| EW Quote ID | Data | 报价单号 |
+| Ship From | Data | 发货地 ZIP |
+| Ship To | Small Text | 收货地址 |
+| Dimensions | Data | 尺寸 (L x W x H inch) |
+| Weight (LBS) | Float | 重量 (磅) |
+| DAT Price | Currency | DAT 价格 |
+
+### 2.3 数据导入
+- [ ] 从 Google Sheets 导入
+- [ ] 自动同步更新
+
+---
+
+## 3. 页面设计
+
+### 3.1 列表页显示列
+1. EW Quote ID (悬停: Quote ID from spreadsheet)
+2. Ship From (悬停: Origin ZIP code)  
+3. Ship To (悬停: Destination address)
+4. Dimensions (悬停: Length x Width x Height in inches)
+5. Weight (LBS) (悬停: Total weight in pounds)
+6. DAT Price (悬停: Door to Door price)
+
+---
+
+## 4. 技术栈
 
 - ERPNext v15
 - Docker + Docker Compose
 - MariaDB 10.11
 - Redis
 
-### 3.2 API需求 / API Requirements
-
-- RESTful API 访问
-- 支持字段过滤
-- 支持分页
-
 ---
 
-## 4. 待开发功能 / TODO
+## 5. 待办
 
-- [ ] 自动从Google Sheets同步数据
-- [ ] 报价批量导出功能
+- [ ] 自动同步 Google Sheets
+- [ ] 批量导出功能
 - [ ] 价格计算器
-- [ ] 客户管理集成
-- [ ] 报表功能
-
----
-
-## 5. 备注 / Notes
-
-- 初始数据: 6,323 条报价记录
-- 访问URL: http://187.124.88.82:8090
-- 管理员: Administrator / admin123
+- [ ] 客户管理
+- [ ] 报表统计
