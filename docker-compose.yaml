@@ -50,7 +50,8 @@ services:
       - erpnext-bench:/home/frappe/frappe-bench/sites
     environment:
       - BACKEND=backend:8000
-      - FRAPPE_SITE_NAME_HEADER=
+      - FRAPPE_SITE_NAME_HEADER=erpnext.local
+      - SITES=
 
 volumes:
   db-data:
